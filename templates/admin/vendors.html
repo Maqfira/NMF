@@ -1,0 +1,48 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block admin_content %}
+<div class="page-card">
+  <div class="page-title">Vendors Details</div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-green align-middle">
+      <thead>
+        <tr>
+          <th>Sl No.</th>
+          <th>Vendors Name</th>
+          <th>Phone Number</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>GST Number</th>
+          <th>Trade License Number</th>
+          <th>Waste Types Accepted</th>
+          <th>Est. Qty (kg)</th>
+          <th>Comments</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in items %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ v.display_name }}</td>
+            <td>{{ v.phone or '–' }}</td>
+            <td>{{ v.email or '–' }}</td>
+            <td>{{ v.req_address or '–' }}</td>
+            <td>{{ v.gstin or '–' }}</td>
+            <td>{{ v.trade_license_number or '–' }}</td>
+            <td>{{ v.req_waste_type or '–' }}</td>
+            <td>{{ (('%.2f' % v.req_approx_kg)|float) if v.req_approx_kg is not none else '–' }}</td>
+            <td>{{ v.req_comments or '–' }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="9" class="text-center text-muted py-4">
+              No vendors yet.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

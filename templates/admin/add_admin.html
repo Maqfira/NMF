@@ -1,0 +1,22 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<h4 class="mb-3">Add Admin</h4>
+<div class="card">
+  <div class="card-body">
+    <form method="post">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Login Username</label>
+          <input class="form-control" name="username" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Login Password</label>
+          <input class="form-control" type="password" name="password" required>
+        </div>
+      </div>
+      <button class="btn btn-primary">Create Admin</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin.dashboard') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

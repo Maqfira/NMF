@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Vendor Request</h4>
+<div class="card">
+  <div class="card-body">
+    <form method="post">
+      <div class="row">
+        <div class="col-md-4 mb-3"><label>Name</label><input class="form-control" name="name" required></div>
+        <div class="col-md-4 mb-3"><label>Phone</label><input class="form-control" name="phone"></div>
+        <div class="col-md-4 mb-3"><label>Email</label><input class="form-control" name="email"></div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-3"><label>Trade License Number</label><input class="form-control" name="tln"></div>
+        <div class="col-md-4 mb-3"><label>GST Number</label><input class="form-control" name="gst"></div>
+        <div class="col-md-4 mb-3">
+          <label>Waste Type</label>
+          <select class="form-select" name="waste_type">
+            <option>Dry Waste</option>
+            <option>Wet Waste</option>
+            
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-2"><label>Current Location:</label></div>
+      <div id="map" style="height:300px" class="rounded border mb-3"></div>
+      <input type="hidden" name="lat" id="lat">
+      <input type="hidden" name="lon" id="lon">
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label>Approximate KG of Waste</label>
+          <input class="form-control" name="approx_kg">
+        </div>
+        <div class="col-md-8 mb-3">
+          <label>Address</label>
+          <input class="form-control" name="address" id="addr" placeholder="Fetching your address..." required>
+          <small id="addrStatus" class="text-muted"></small>
+        </div>
+      </div>
+
+      <div class="mb-3"><label>Comments</label><textarea class="form-control" name="comments" rows="3"></textarea></div>
+      <button class="btn btn-success">Submit</button>
+    </form>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+// Initialize map
+let map = L.map('map').setView([12.2958, 76.6394], 13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+let marker = L.marker(map.getCenter(), { draggable: true }).addTo(map);
+
+const addrInput = document.getElementById('addr');
+const addrStatus = document.getElementById('addrStatus');
+
+function setLatLng(lat, lon) {
+  document.getElementById('lat').value = lat;
+  document.getElementById('lon').value = lon;
+  reverseGeocode(lat, lon);
+}
+
+// Reverse geocoding to convert lat/lon → human readable address
+async function reverseGeocode(lat, lon) {
+  addrStatus.textContent = "Fetching address...";
+  try {
+    const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`;
+    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    const data = await res.json();
+    if (data && data.display_name) {
+      addrInput.value = data.display_name;
+      addrStatus.textContent = "Address fetched successfully.";
+    } else {
+      addrInput.value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+      addrStatus.textContent = "Unable to find exact address; using coordinates.";
+    }
+  } catch (err) {
+    addrInput.value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    addrStatus.textContent = "Error fetching address; you can edit it manually.";
+  }
+}
+
+// Marker drag event → update coordinates and fetch address
+marker.on('moveend', e => {
+  const p = e.target.getLatLng();
+  setLatLng(p.lat, p.lng);
+});
+
+// Try to use browser geolocation
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude, lon = pos.coords.longitude;
+      map.setView([lat, lon], 15);
+      marker.setLatLng([lat, lon]);
+      setLatLng(lat, lon);
+    },
+    err => { addrStatus.textContent = "Location permission denied; please move the marker manually."; },
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
+} else {
+  addrStatus.textContent = "Geolocation unavailable; move marker to your location.";
+}
+</script>
+{% endblock %}

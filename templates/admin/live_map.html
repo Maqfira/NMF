@@ -1,0 +1,35 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<h4 class="mb-3">Collector Live Location</h4>
+<div class="card">
+  <div class="card-body">
+    <div id="map" style="height:70vh" class="rounded border"></div>
+    <div class="small text-muted mt-2">Auto-refresh every 5 seconds (ACTIVE collectors only).</div>
+  </div>
+</div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let map = L.map('map').setView([12.2958, 76.6394], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19}).addTo(map);
+let layers = {};
+function icon(){ return L.divIcon({className:'', html:`<div style="background:#0d6efd;width:14px;height:14px;border-radius:50%;border:2px solid #fff"></div>`, iconSize:[14,14], iconAnchor:[7,7]}); }
+function upsert(id, lat, lon, label){
+  const k = String(id);
+  if(layers[k]){ layers[k].setLatLng([lat,lon]).bindPopup(label); }
+  else { layers[k] = L.marker([lat,lon], {icon:icon()}).addTo(map).bindPopup(label); }
+}
+async function refresh(){
+  try{
+    const r = await fetch('/admin/api/locations');
+    const data = await r.json();
+    if(data.collectors){
+      for(const c of data.collectors){
+        upsert(c.id, c.lat, c.lon, `<b>${c.name}</b><br/>Vehicle: ${c.vehicle||'-'}`);
+      }
+    }
+  }catch(e){ console.error(e); }
+}
+refresh(); setInterval(refresh, 5000);
+</script>
+{% endblock %}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | NMF</title>
+
+  <!-- Fonts close to screenshot -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --bg-left-a:#eef2ff;
+      --bg-left-b:#dfe7ff;
+      --purple:#3a2f8f;
+      --purple-2:#5647c7;
+      --muted:#7681a0;
+      --field:#e7e7ef;
+      --field-hover:#deddec;
+      --right-bg:#f7f8fb;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; display:flex; height:100%;
+      font-family:'Poppins', sans-serif; overflow:hidden;
+    }
+
+    /* Split */
+    .pane{width:50%; height:100%; position:relative}
+    .left{
+      background:linear-gradient(150deg,var(--bg-left-a),var(--bg-left-b) 68%);
+      display:flex; align-items:center; justify-content:center;
+      color:#143c9b;
+    }
+    .right{
+      background:var(--right-bg);
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* Left content */
+    .welcome-wrap{width:min(680px,86%); position:relative}
+    .welcome{
+      font-family:'Playfair Display',serif;
+      font-size:82px; line-height:1.06; margin:0 0 14px 0;
+      letter-spacing:.5px; color:#1240c0;
+      TEXT-align:center;
+    }
+    .nmf-en{font-weight:600; font-size:20px; color:#233a8e;TEXT-align:center;}
+    .nmf-kn{margin-top:6px; font-size:20px; color:#1f2d6c;TEXT-align:center;}
+
+    /* Decorative shapes */
+    
+   .shape{
+  position:absolute;
+  background:#a8b3f3;
+  opacity:.28;
+  transform:rotate(35deg);
+  border-radius:12px;
+  z-index:0;              /* behind the welcome text */
+  pointer-events:none;    /* never capture clicks */
+}
+
+/* Corner/edge anchors – tuned to avoid the header */
+.sq1{ width:110px; height:110px; top:-36px; left:-28px; }           /* off-canvas top-left */
+.sq2{ width:82px;  height:82px;  top:110px; left:120px; opacity:.22;}/* left edge, higher */
+.sq3{ width:180px; height:180px; bottom:-110px; right:-90px; }       /* big one bottom-right */
+.sq4{ width:140px; height:140px; bottom:48px; left:48px; }           /* bottom-left corner */
+.sq5{ width:90px;  height:90px;  top:60px; right:-40px; opacity:.18;}
+
+    /* Right content (form) */
+    .form-card{
+      width:min(860px,88%);
+      display:flex; flex-direction:column; gap:22px;
+      animation:rise .45s ease-out;
+    }
+    .title{
+      font-size:38px; color:#222; margin:0 0 6px 0; font-weight:600;
+    }
+    .title b{color:var(--purple)}
+    .sub{color:var(--muted); font-size:14px; margin-top:-6px}
+
+    label{display:block; font-weight:500; color:#2b2b4a; margin:8px 0 8px 6px}
+
+    .input{
+      width:100%; border:none; outline:none; border-radius:14px;
+      background:var(--field); padding:18px 22px; font-size:16px; color:#222;
+      transition:background .15s ease;
+    }
+    .input:focus{background:var(--field-hover)}
+    .group{margin-bottom:8px}
+
+    .btn{
+      border:none; outline:none; cursor:pointer; border-radius:14px;
+      padding:16px 22px; font-size:16px; font-weight:600;
+      background:var(--purple); color:#fff; width:100%;
+      transition:filter .15s ease, background .15s ease;
+    }
+    .btn:hover{background:var(--purple-2)}
+    .btn:active{filter:brightness(.96)}
+
+    .footer{
+      position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+      color:#9aa0b7; font-size:13px; text-align:center; width:100%;
+    }
+
+    @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+
+    @media (max-width:1024px){
+      body{flex-direction:column; overflow:auto}
+      .pane{width:100%; min-height:52%}
+      .welcome{font-size:58px}
+      .footer{position:static; transform:none; margin:24px 0 10px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT PANEL -->
+  <section class="pane left">
+    <div class="welcome-wrap">
+      <div class="shape sq1"></div>
+      <div class="shape sq2"></div>
+      <div class="shape sq3"></div>
+      <div class="shape sq4"></div>
+      <div class="shape sq5"></div>
+
+      <h1 class="welcome">Welcome Back !</h1>
+      <div class="nmf-en">Namma Mysore Foundation®</div>
+      <div class="nmf-kn">ನಮ್ಮ ಮೈಸೂರು ಫೌಂಡೇಶನ್ (ರಿ)</div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <section class="pane right">
+  <div class="form-card">
+    <h2 class="title">
+      <b>{{ role|capitalize if role else 'Admin' }}</b> login
+    </h2>
+
+    {% set login_role = (role|default('admin')) %}
+    <form method="post" action="{{ url_for('auth.login_role', role=login_role) }}">
+      <div class="group">
+        <label>Username or Email</label>
+        <input class="input" type="text" name="username" placeholder="Enter username or Email address" required />
+      </div>
+
+      <div class="group">
+        <label>Password</label>
+        <input class="input" type="password" name="password" placeholder="Enter your password" required />
+      </div>
+
+      <button class="btn" type="submit">Login</button>
+    </form>
+
+    <div class="footer">© 2025 Namma Mysore Foundation® All rights reserved.</div>
+  </div>
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+/* Topbar */
+body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+
+.topbar{
+  height:56px;
+  background:#0b55cf;         /* same blue as your screenshot */
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+}
+.brand .brand-line-1{font-weight:700; line-height:1}
+.brand .brand-line-2{font-size:13px; opacity:.9}
+
+.topbar-right{
+  display:flex; align-items:center; gap:14px;
+}
+.notif-btn{
+  position:relative; border:none; background:transparent; color:#fff;
+  font-size:18px; cursor:pointer; line-height:1;
+}
+.notif-dot{
+  position:absolute; top:-6px; right:-6px; width:14px; height:14px;
+  background:#ff2b2b; color:#fff; font-size:10px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+
+.user-pill{
+  display:flex; align-items:center; gap:8px;
+  background:#ffffff26; border-radius:999px; padding:6px 10px;
+}
+.user-pill .fa-user{font-size:16px}
+.user-pill .user-name{font-weight:600}
+
+/* Shell */
+.collector-shell{
+  display:grid; grid-template-columns:260px 1fr; min-height:calc(100vh - 56px);
+}
+.sidebar{
+  background:#0b55cf; color:#e9f2ff; padding:16px; 
+}
+.sidebar-title{font-weight:700; margin:8px 0 10px}
+.menu{display:flex; flex-direction:column; gap:6px}
+.menu .item{
+  color:#e9f2ff; text-decoration:none; display:flex; align-items:center; gap:10px;
+  padding:10px 12px; border-radius:10px;
+}
+.menu .item:hover{background:#0947ac}
+.menu .item .ico{width:18px; text-align:center}
+.menu .sep{border:0; border-top:1px solid #2d73f7; margin:10px 0}
+
+.content{padding:18px; background:#f7f9ff;}
+/* ---------- Collector dashboard theme (matches admin) ---------- */
+:root{
+  --green-700:#2d6a3f;
+  --green-600:#2f7a44;
+  --green-500:#338a49;
+  --green-100:#eaf5ee;
+  --bg:#f7f8f7;
+  --text:#122116;
+  --muted:#6b7b6f;
+  --card:#ffffff;
+  --border:#e7ece8;
+}
+
+html,body{height:100%}
+body{background:var(--bg); color:var(--text);}
+
+/* Layout helpers (works even without Bootstrap) */
+.row{display:grid; gap:14px;}
+.g-3{gap:18px}
+.mb-2{margin-bottom:.5rem}
+.mb-3{margin-bottom:1rem}
+.mb-4{margin-bottom:1.5rem}
+.h-100{height:100%}
+.fs-2{font-size:2rem}
+.fw-bold{font-weight:700}
+.fw-semibold{font-weight:600}
+.small{font-size:.875rem}
+.text-muted{color:var(--muted)}
+.text-center{text-align:center}
+.d-flex{display:flex}
+.flex-column{flex-direction:column}
+.gap-1{gap:.25rem}
+.gap-2{gap:.5rem}
+.gap-3{gap:.75rem}
+.col-12{grid-column:1/-1}
+/* responsive columns similar to admin cards */
+@media (min-width:576px){
+  .col-sm-6{grid-column:auto; min-width:0}
+}
+@media (min-width:768px){
+  .col-md-6{grid-column:auto; min-width:0}
+}
+@media (min-width:1200px){
+  .col-xl-3{grid-column:auto; min-width:0}
+  .col-xl-5{grid-column:auto; min-width:0}
+  .col-xl-7{grid-column:auto; min-width:0}
+}
+
+/* Card & headings */
+.page-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.page-title{
+  font-weight:700;
+  font-size:18px;
+  color:#0e2a12;
+  margin-bottom:10px;
+}
+
+/* Badges (same palette as admin) */
+.badge{
+  display:inline-block; padding:.22rem .6rem; border-radius:999px;
+  font-size:.75rem; font-weight:600; line-height:1;
+}
+.badge-success{background:#e9f7ee; color:#1d5f36; border:1px solid #bfe4cb}
+.badge-muted{background:#eef2ef; color:#3b4a40; border:1px solid #dae2dc}
+
+/* Table look (like admin .table-green) */
+.table{width:100%; border-collapse:separate; border-spacing:0}
+.table th, .table td{
+  padding:.65rem .75rem; border:1px solid var(--border);
+  vertical-align:middle;
+}
+.table thead th{
+  background:var(--green-700); color:#fff;
+  border-color:var(--green-700);
+  font-weight:600;
+}
+.table tbody tr:hover{background:var(--green-100)}
+.table-responsive{width:100%; overflow:auto}
+
+/* Buttons (used here and there) */
+.btn{
+  display:inline-block; padding:.55rem 1rem; border-radius:10px;
+  border:1px solid #d7ded9; background:#fff; color:var(--text);
+  cursor:pointer; text-decoration:none; line-height:1.1;
+}
+.btn:disabled{opacity:.6; cursor:not-allowed}
+.btn-success{
+  background:var(--green-600); color:#fff; border-color:var(--green-600);
+}
+.btn-success:hover{background:#255f37}
+
+/* If your collector layout has a light topbar/section, keep it consistent */
+.collector-topbar{background:var(--green-700); color:#fff}

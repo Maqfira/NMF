@@ -1,0 +1,100 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block admin_content %}
+<div class="page-card">
+  <div class="page-title">Assignment Orders</div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-green align-middle">
+      <thead>
+        <tr>
+          <th>Sl No.</th>
+          <th>Vendor Name</th>
+          <th>Phone Number</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>GST Number</th>
+          <th>Trade License Number</th>
+          <th>Waste Types</th>
+          <th>Quantity of Waste</th>
+          <th>Comments</th>
+          <th style="min-width:220px;">Assigned to Nearest Collector</th>
+          <th>Assigned Collector</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for r in items %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ r.vendor_name }}</td>
+          <td>{{ r.vendor_phone }}</td>
+          <td>{{ r.vendor_email }}</td>
+          <td>{{ r.address or '–' }}</td>
+          <td>{{ r.gstin or '–' }}</td>
+          <td>{{ r.trade_license_number or '–' }}</td>
+          <td>{{ r.waste_type or '–' }}</td>
+          <td>{{ (('%.2f' % r.approx_kg)|float) if r.approx_kg is not none else '00' }}</td>
+          <td>{{ r.comments or '------' }}</td>
+
+          <!-- Assign to nearest collector -->
+          <td>
+            <form method="post"
+                  action="{{ url_for('admin.assign_request', request_id=r.id) }}"
+                  class="d-flex gap-2">
+              <select class="form-select form-select-sm" name="collector_id" style="min-width: 180px;">
+                <option value="" selected>--Select--</option>
+                {% for cid, cname, dkm in nearest.get(r.id, []) %}
+                  <option value="{{ cid }}">{{ cname }} ({{ dkm }} km)</option>
+                {% endfor %}
+              </select>
+              <button class="btn btn-sm btn-light border" type="submit">Assign</button>
+            </form>
+          </td>
+
+          <!-- Assigned collector placeholder (replace when you pass assigned info) -->
+          <td class="text-muted">------</td>
+
+          <!-- Remarks: text + edit button + modal all in the same cell -->
+          <td>
+            <div class="small">{{ (r.remarks or '—') }}</div>
+            <button class="btn btn-sm btn-outline-secondary mt-1"
+                    data-bs-toggle="modal"
+                    data-bs-target="#remarksModal{{ r.id }}">
+              Edit
+            </button>
+
+            <!-- Modal -->
+            <div class="modal fade" id="remarksModal{{ r.id }}" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog modal-dialog-centered">
+                <form method="post"
+                      action="{{ url_for('admin.update_request_remarks', req_id=r.id) }}"
+                      class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">Edit Remarks – #{{ r.id }}</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                    <label class="form-label">Remarks (notes only visible to admins)</label>
+                    <textarea name="remarks" class="form-control" rows="5">{{ r.remarks or '' }}</textarea>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success" type="submit">Save</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="13" class="text-center text-muted py-4">No vendor requests yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

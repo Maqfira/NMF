@@ -1,0 +1,35 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<h4 class="mb-3">Edit Vendor</h4>
+<div class="card">
+  <div class="card-body">
+    <form method="post">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label>Login Username</label>
+          <input class="form-control" name="username" value="{{ u.username }}" required>
+        </div>
+        <div class="col-md-4 mb-3">
+          <label>New Password (leave blank to keep)</label>
+          <input class="form-control" type="password" name="password" placeholder="(no change)">
+        </div>
+        <div class="col-md-4 mb-3">
+          <label>Display Name</label>
+          <input class="form-control" name="display_name" value="{{ v.display_name }}" required>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-3"><label>Phone</label><input class="form-control" name="phone" value="{{ v.phone or '' }}"></div>
+        <div class="col-md-4 mb-3"><label>Email</label><input class="form-control" name="email" value="{{ v.email or '' }}"></div>
+        <div class="col-md-4 mb-3"><label>GST Number</label><input class="form-control" name="gstin" value="{{ v.gstin or '' }}"></div>
+      </div>
+      <div class="row">
+        <div class="col-md-4 mb-3"><label>Trade License Number</label><input class="form-control" name="trade_license_number" value="{{ v.trade_license_number or '' }}"></div>
+        <div class="col-md-4 mb-3"><label>Traccar Device ID</label><input class="form-control" name="traccar_device_id" value="{{ v.traccar_device_id or '' }}"></div>
+      </div>
+      <button class="btn btn-success">Save Changes</button>
+      <a class="btn btn-secondary" href="{{ url_for('admin.vendors') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

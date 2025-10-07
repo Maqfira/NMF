@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Admin · NMF{% endblock %}
+
+{% block content %}
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-strong">Mysore</span>&nbsp;<span>waste tracking</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-bell" aria-label="Notifications">
+      <i class="ri-notification-4-fill"></i>
+    </button>
+    <div class="admin-pill">
+      <i class="ri-shield-user-fill"></i>
+      <div class="who">Admin</div>
+    </div>
+  </div>
+</header>
+
+<div class="admin-shell">
+  <aside class="sidebar">
+    <div class="side-title">Dashboard</div> 
+
+    <nav class="menu">
+      <a href="{{ url_for('admin.dashboard') }}"
+       class="item {% if request.path.startswith('/admin/dashboard') %}active{% endif %}">
+      <i class="ri-dashboard-horizontal-fill"></i> Dashboard
+    </a>
+      <a href="{{ url_for('admin.admins') }}"
+       class="item {% if request.path.startswith('/admin/admins') %}active{% endif %}"><i class="ri-admin-line"></i>Admins</a>
+
+      <a href="{{ url_for('admin.collectors') }}" class="item {% if request.path.startswith('/admin/collectors') %}active{% endif %}">
+        <i class="ri-truck-line"></i>Collectors
+      </a>
+      <a href="{{ url_for('admin.vendors') }}" class="item {% if request.path.startswith('/admin/vendors') %}active{% endif %}">
+        <i class="ri-delete-bin-6-line"></i> Vendors
+      </a>
+      <a href="{{ url_for('admin.live_map') }}" class="item {% if request.path.startswith('/admin/live-map') %}active{% endif %}">
+        <i class="ri-map-pin-user-line"></i> Collector Live Location
+      </a>
+      <a href="{{ url_for('admin.vendor_requests') }}" class="item {% if request.path.startswith('/admin/vendor-requests') %}active{% endif %}">
+        <i class="ri-folder-received-line"></i> Vendor Requests
+      </a>
+      <a href="{{ url_for('admin.assigned_orders') }}" class="item {% if request.path.startswith('/admin/assigned-orders') %}active{% endif %}">
+       <i class="ri-newspaper-line"></i>Assigned Orders
+      </a>
+      <a href="{{ url_for('admin.completed_orders') }}" class="item {% if request.path.startswith('/admin/completed-orders') %}active{% endif %}">
+        <i class="ri-check-line"></i> Completed Orders
+      </a>
+
+      <hr class="sep">
+      <a href="{{ url_for('admin.add_collector') }}" class="item {% if request.path.startswith('/admin/add-collector') %}active{% endif %}">
+       <i class="ri-add-circle-fill"></i>Add Collector
+      </a>
+      <a href="{{ url_for('admin.add_vendor') }}" class="item {% if request.path.startswith('/admin/add-vendor') %}active{% endif %}">
+       <i class="ri-add-circle-fill"></i>Add Vendor
+      </a>
+      <a href="{{ url_for('admin.add_admin') }}" class="item {% if request.path.startswith('/admin/add-admin') %}active{% endif %}">
+       <i class="ri-add-circle-fill"></i>Add Admin
+      </a>
+
+      <hr class="sep">
+      <a href="#" class="item disabled"><i class="ri-settings-4-line"></i>Settings</a>
+      <a href="{{ url_for('auth.logout') }}" class="item"><i class="ri-logout-box-line"></i>Log out</a>
+    </nav>
+  </aside>
+
+  <main class="workspace">
+    {% block admin_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

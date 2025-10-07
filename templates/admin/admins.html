@@ -1,0 +1,39 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<h4 class="mb-3">Admins</h4>
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>Sl No.</th>
+            <th>Username</th>
+            <th>Last Login</th>
+            <th>Active Flag</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in items %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.last_login or '-' }}</td>
+            <td>
+              {% if u.is_active_flag %}
+                <span class="badge bg-success">Active</span>
+              {% else %}
+                <span class="badge bg-secondary">Inactive</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+          {% if not items %}
+          <tr><td colspan="3" class="text-muted">No admin users yet.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

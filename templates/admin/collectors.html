@@ -1,0 +1,40 @@
+{% extends "layouts/admin_base.html" %}
+
+{% block admin_content %}
+<div class="page-card">
+  <div class="page-title">Collectors Details</div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-green align-middle">
+      <thead>
+        <tr>
+          <th>Sl No.</th>
+          <th style="width:28%">Name</th>
+          <th style="width:22%">Phone Number</th>
+          <th style="width:18%">Status</th>
+          <th style="width:32%">Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in items %}
+          {# items came from .add_columns(...) so row is a Row object; access by attribute #}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row.display_name }}</td>
+            <td>{{ row.phone or '-' }}</td>
+            <td>
+              {% set active = (row.status == 'active') or row.is_active_flag %}
+              <span class="badge {{ 'badge-success' if active else 'badge-muted' }}">
+                {{ 'Active' if active else 'Inactive' }}
+              </span>
+            </td>
+            <td>{{ row.email or '-' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="text-center text-muted py-4">No collectors yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

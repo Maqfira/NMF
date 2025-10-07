@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Welcome to NMF</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --purple:#3b2f8f;
+      --purple-2:#5a4fcf;
+      --card:#ececf3;
+      --card-hover:#dedff1;
+      --muted:#6a6a84;
+      --bg-right:#f7f8fc;
+      --left-a:#e7eefc;
+      --left-b:#bfd0f8;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      color:#222;
+      display:flex;
+      overflow:hidden;
+    }
+
+    .split{width:50%;height:100%;position:relative;}
+    .left{
+      background:linear-gradient(135deg,var(--left-a),var(--left-b) 60%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px;
+    }
+    .right{
+      background:var(--bg-right);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    /* Left panel layout */
+    .logo-row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:80px;
+      flex-wrap:wrap;
+    }
+    .org-block{
+      text-align:center;
+      color:#142356;
+      width:240px;
+    }
+    .org-block img{
+      width:180px;
+      height:auto;
+      object-fit:contain;
+      filter:drop-shadow(0 2px 6px rgba(0,0,0,.08));
+    }
+    .org-block h3{
+      margin:.4rem 0 .1rem;
+      font-weight:600;
+      font-size:18px;
+    }
+    .org-block p{
+      margin:0;
+      font-size:16px;
+      font-weight:500;
+      letter-spacing:.3px;
+    }
+
+    /* Decorative shapes */
+    .shape{
+      position:absolute; opacity:.35; pointer-events:none;
+      background:#a7b7ef; border-radius:12px; transform:rotate(35deg);
+      animation:float 8s ease-in-out infinite;
+    }
+    .s1{width:64px;height:64px;top:32px;left:56px;animation-delay:.2s}
+    .s2{width:42px;height:42px;top:90px;left:140px;animation-delay:1.2s}
+    .s3{width:82px;height:82px;bottom:26%;left:46%;animation-delay:.6s}
+    .s4{width:120px;height:120px;bottom:6%;left:8%;background:#93a6ea;animation-delay:1.6s}
+    .s5{width:110px;height:110px;right:8%;top:40%;background:#9bb0f0;animation-delay:.9s}
+
+    /* Right content */
+    .right-inner{
+      width:min(560px,86%);
+      text-align:center;
+      animation:slideUp 500ms ease-out 60ms both;
+    }
+    .welcome{
+      font-family:'Playfair Display',serif;
+      color:var(--purple);
+      font-weight:700;
+      font-size:56px;
+      letter-spacing:.5px;
+      margin:0 0 8px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.5;
+      margin-bottom:36px;
+    }
+
+    .login-btn{
+      display:flex; align-items:center; gap:14px;
+      width:100%;
+      background:var(--card);
+      border:0; border-radius:14px;
+      padding:18px 20px;
+      font-size:18px; color:#2d2d3d;
+      text-decoration:none;
+      margin:16px 0;
+      transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow:0 6px 16px rgba(36,44,88,.06);
+    }
+    .login-btn:hover{
+      background:var(--card-hover);
+      transform:translateY(-1px);
+      box-shadow:0 8px 20px rgba(36,44,88,.10);
+    }
+    .icon{
+      width:42px;height:42px; border-radius:12px;
+      display:grid; place-items:center;
+      background:#ffffffaa; color:var(--purple);
+      font-size:22px;
+    }
+
+    footer{
+      position:absolute;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      color:#8a8aa3;
+      font-size:13px;
+      text-align:center;
+      width:100%;
+    }
+
+    @media (max-width:980px){
+      body{flex-direction:column; overflow:auto}
+      .split{width:100%; height:auto; min-height:50%}
+      .welcome{font-size:40px}
+      .logo-row{gap:30px}
+      .org-block img{width:140px}
+    }
+
+    @keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes float{
+      0%,100%{transform:translateY(0) rotate(35deg)}
+      50%{transform:translateY(-10px) rotate(35deg)}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- LEFT PANEL -->
+  <section class="split left">
+    <!-- Floating shapes -->
+    <span class="shape s1"></span>
+    <span class="shape s2"></span>
+    <span class="shape s3"></span>
+    <span class="shape s4"></span>
+    <span class="shape s5"></span>
+
+    <div class="logo-row">
+      <div class="org-block">
+        <img src="{{ url_for('static', filename='images/mcc.png') }}" alt="MCC Logo">
+        <h3>Mysuru City Corporation</h3>
+        <p>ಮೈಸೂರು ಮಹಾನಗರ ಪಾಲಿಕೆ</p>
+      </div>
+
+      <div class="org-block">
+        <img src="{{ url_for('static', filename='images/NMF logo.png') }}" alt="NMF Logo">
+        <h3>Namma Mysore Foundation®</h3>
+        <p>ನಮ್ಮ ಮೈಸೂರು ಫೌಂಡೇಶನ್ (ರಿ)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <section class="split right">
+    <div class="right-inner">
+      <h1 class="welcome">Welcome to NMF</h1>
+      <p class="sub">
+        To keep connected with us please<br>
+        login with your personal info
+      </p>
+
+      <a class="login-btn" href="{{ url_for('auth.login_role', role='admin') }}">
+        <i class="ri-admin-line"></i>
+        <span>Administrator login</span>
+      </a>
+
+      <a class="login-btn" href="{{ url_for('auth.login_role', role='collector') }}">
+        <i class="ri-truck-line"></i>
+        <span>Waste Collector login</span>
+      </a>
+
+      <a class="login-btn" href="{{ url_for('auth.login_role', role='vendor') }}">
+        <i class="ri-delete-bin-6-line"></i>
+        <span>Vendors login</span>
+      </a>
+    </div>
+
+    <footer>© 2025 Namma Mysore Foundation® All rights reserved.</footer>
+  </section>
+</body>
+</html>

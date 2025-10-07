@@ -1,0 +1,58 @@
+{% extends "layouts/admin_base.html" %}
+{% block admin_content %}
+<div class="page-card">
+  <h2 class="page-title">Completed Orders</h2>
+
+  <div class="table-wrap">
+    <table class="table-green">
+      <thead>
+        <tr>
+          <th>Sl No.</th>
+          <th>Vendor Name</th>
+          <th>Phone Number</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>GST Number</th>
+          <th>Trade License Number</th>
+          <th>Waste Type</th>
+          <th>Est. Qty (kg)</th>
+          <th>Comments</th>
+          <th>Collector Name</th>
+          <th>Assigned At</th>
+          <th>Completed At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if not items %}
+          <tr>
+            <td colspan="12" class="empty">No completed orders yet.</td>
+          </tr>
+        {% else %}
+          {# items is a list of tuples: (Assignment, Request, Collector) #}
+          {% for a, r, c in items %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ r.vendor_name }}</td>
+              <td>{{ r.vendor_phone }}</td>
+              <td>{{ r.vendor_email }}</td>
+              <td>{{ r.address }}</td>
+              <td>{{ r.gstin }}</td>
+              <td>{{ r.trade_license_number }}</td>
+              <td>{{ r.waste_type }}</td>
+              <td>{{ "%.0f"|format(r.approx_kg or 0) }}</td>
+              <td>{{ r.comments or "" }}</td>
+              <td>{{ c.display_name if c else "-" }}</td>
+              <td>{{ a.assigned_at.strftime("%Y-%m-%d %H:%M") if a.assigned_at else "-" }}</td>
+              <td>
+                {# support either a.completed_at field or fall back to a.updated/None #}
+                {% set done = getattr(a, 'completed_at', None) %}
+                {{ done.strftime("%Y-%m-%d %H:%M") if done else "-" }}
+              </td>
+            </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

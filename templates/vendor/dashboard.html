@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold">Vendor Dashboard</h4>
+  <a href="{{ url_for('vendor.add_request') }}" class="btn btn-success">
+    <i class="bi bi-plus-circle"></i> Add New Request
+  </a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white fw-bold">Your Requests</div>
+  <div class="card-body table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Waste Type</th>
+          <th>Approx (Kg)</th>
+          <th>Address</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in items %}
+        <tr>
+          <td>#{{ r.id }}</td>
+          <td>{{ r.waste_type or '-' }}</td>
+          <td>{{ r.approx_kg or '-' }}</td>
+          <td style="max-width: 250px">{{ r.address or '-' }}</td>
+          <td>{{ r.created_at.strftime("%Y-%m-%d %H:%M") if r.created_at else '-' }}</td>
+        </tr>
+        {% endfor %}
+        {% if not items %}
+        <tr><td colspan="5" class="text-center text-muted">No requests yet.</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
